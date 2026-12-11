@@ -40,7 +40,7 @@ export function describeLine(line: QuoteLine): string {
 }
 
 const field =
-  "h-11 w-full rounded-lg border border-gray-200 bg-white px-3 text-sm placeholder:text-gray-400 focus:border-emerald focus:outline-none focus:ring-2 focus:ring-emerald/20";
+  "h-11 w-full rounded-lg border border-gray-200 bg-white px-3 text-sm placeholder:text-gray-500 focus:border-emerald focus:outline-none focus:ring-2 focus:ring-emerald/20";
 const label = "mb-1 block text-[11px] font-bold uppercase tracking-wider text-gray-500";
 
 export function QuoteLineFields({ line, compact = false }: { line: QuoteLine; compact?: boolean }) {
@@ -92,7 +92,7 @@ export function QuoteLineFields({ line, compact = false }: { line: QuoteLine; co
 
       <div>
         <label htmlFor={`${uid}-g`} className={label}>
-          Grade / mesh / specification <span className="font-medium normal-case tracking-normal text-gray-400">(optional)</span>
+          Grade / mesh / specification <span className="font-medium normal-case tracking-normal text-gray-500">(optional)</span>
         </label>
         <input
           id={`${uid}-g`}

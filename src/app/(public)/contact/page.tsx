@@ -31,7 +31,7 @@ type FormStatus = "idle" | "submitting" | "success" | "error";
 const BUYER_TYPES = ["Manufacturer / Formulator", "Brand owner", "Trader / Distributor", "Researcher / Lab", "Other"] as const;
 
 const fieldClass =
-  "h-12 w-full rounded-xl border border-gray-200 bg-white px-4 text-sm transition-colors placeholder:text-gray-400 focus:border-emerald focus:outline-none focus:ring-2 focus:ring-emerald/20";
+  "h-12 w-full rounded-xl border border-gray-200 bg-white px-4 text-sm transition-colors placeholder:text-gray-500 focus:border-emerald focus:outline-none focus:ring-2 focus:ring-emerald/20";
 
 /** A product the buyer typed that isn't in the catalogue; the server still tries to match it. */
 function customProduct(name: string): Product {
@@ -102,7 +102,7 @@ function ProductPicker() {
 
   return (
     <div ref={boxRef} className="relative">
-      <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" aria-hidden="true" />
+      <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" aria-hidden="true" />
       <input
         role="combobox"
         aria-expanded={open && options.length > 0}
@@ -130,7 +130,7 @@ function ProductPicker() {
         placeholder="Search our catalogue, e.g. ashwagandha, curcumin, peppermint oil"
         className={`${fieldClass} pl-11`}
       />
-      {loading && <Loader2 className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-gray-400" />}
+      {loading && <Loader2 className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-gray-500" />}
       <AnimatePresence>
         {open && options.length > 0 && (
           <motion.ul
@@ -267,7 +267,7 @@ export default function ContactPage() {
 
   if (status === "success") {
     return (
-      <div className="flex min-h-[70vh] items-center justify-center px-4 pb-20 pt-[11rem] lg:pt-[13rem]">
+      <div className="flex min-h-[70vh] items-center justify-center px-4 pb-20 pt-28 lg:pt-32">
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 16, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -314,7 +314,7 @@ export default function ContactPage() {
     fieldErrors[k] ? <p className="mt-1.5 text-xs font-medium text-red-600">{fieldErrors[k]}</p> : null;
 
   return (
-    <div className="pb-16 pt-[9.5rem] lg:pb-24 lg:pt-[11.5rem]">
+    <div className="pb-16 pt-28 lg:pb-24 lg:pt-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <nav aria-label="Breadcrumb" className="no-scrollbar mb-8 flex items-center gap-2 overflow-x-auto whitespace-nowrap text-sm text-gray-500">
           <Link href="/" className="transition-colors hover:text-emerald">
@@ -326,7 +326,7 @@ export default function ContactPage() {
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_360px] lg:gap-16">
           <div id="quote" className="scroll-mt-40">
-            <span className="mb-3 inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-orange-500">
+            <span className="mb-3 inline-block text-xs font-extrabold uppercase tracking-[0.14em] text-orange-700">
               Get in touch
             </span>
             <h1 className="font-heading text-4xl font-black tracking-tight text-emerald-600 sm:text-5xl">Request a Quote</h1>
@@ -348,7 +348,7 @@ export default function ContactPage() {
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald text-xs font-bold text-white">1</span>
                   Products
                 </h2>
-                <p className="mb-4 text-sm text-gray-500">Search the catalogue, or type anything we should source for you.</p>
+                <p className="mb-4 text-sm text-gray-500">Search the catalogue, or type anything you need us to quote.</p>
                 <ProductPicker />
                 {err("items")}
 
@@ -373,7 +373,7 @@ export default function ContactPage() {
                           <button
                             type="button"
                             onClick={() => removeItem(line.product.id)}
-                            className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg text-gray-400 hover:bg-red-50 hover:text-red-500"
+                            className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-red-50 hover:text-red-500"
                             aria-label={`Remove ${line.product.name}`}
                           >
                             <Trash2 className="h-4 w-4" />
@@ -457,7 +457,7 @@ export default function ContactPage() {
                   onChange={(e) => set("message", e.target.value)}
                   rows={4}
                   placeholder="Specifications, target price, destination port, certifications you need, delivery timeline…"
-                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm placeholder:text-gray-400 focus:border-emerald focus:outline-none focus:ring-2 focus:ring-emerald/20"
+                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm placeholder:text-gray-500 focus:border-emerald focus:outline-none focus:ring-2 focus:ring-emerald/20"
                 />
                 <label className="mt-4 flex cursor-pointer items-center gap-3 text-sm text-gray-700">
                   <input
@@ -481,7 +481,7 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="btn-shine group inline-flex h-[3.25rem] min-w-[220px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-8 text-base font-bold text-white shadow-lg shadow-orange-500/30 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-orange-500/40 active:translate-y-0 active:scale-[0.98] disabled:cursor-wait disabled:opacity-80"
+                  className="btn-shine group inline-flex h-[3.25rem] min-w-[220px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-700 to-orange-800 px-8 text-base font-bold text-white shadow-lg shadow-orange-500/30 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-orange-500/40 active:translate-y-0 active:scale-[0.98] disabled:cursor-wait disabled:opacity-80"
                 >
                   {status === "submitting" ? (
                     <>

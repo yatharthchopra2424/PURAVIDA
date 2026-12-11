@@ -38,9 +38,9 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { extractSpreadsheets } from "./extract-spreadsheets";
-import { extractDocuments } from "./extract-documents";
-import { extractGenericPdfs } from "./extract-pdfs-generic";
+import type { extractSpreadsheets } from "./extract-spreadsheets";
+import type { extractDocuments } from "./extract-documents";
+import type { extractGenericPdfs } from "./extract-pdfs-generic";
 import { phoneKey } from "./raw-shared";
 
 interface FileReport {
@@ -95,8 +95,21 @@ function walk(dir: string): string[] {
 }
 
 /** Runs all three checks against the most recent ingestion run and writes the result back onto it. */
+/**
+ * The file parsers used to re-extract leads (step 2). Passed in by the CLI
+ * (scripts/leads/verify-ingestion.ts) only: they pull in pdf.js, SheetJS and
+ * Word readers, which are too large for the Cloudflare Worker and useless
+ * there anyway, because the raw files are on the laptop, not the server.
+ */
+export interface IngestionExtractors {
+  extractSpreadsheets: typeof extractSpreadsheets;
+  extractDocuments: typeof extractDocuments;
+  extractGenericPdfs: typeof extractGenericPdfs;
+}
+
 export async function verifyLatestIngestionRun(
-  supabase: SupabaseClient
+  supabase: SupabaseClient,
+  extractors?: IngestionExtractors
 ): Promise<VerificationResult> {
   const notes: string[] = [];
   let ok = true;
@@ -148,7 +161,12 @@ export async function verifyLatestIngestionRun(
   }
 
   // ── 2. Every email extraction finds right now is really in the DB ──
-  if (fs.existsSync(row.source_folder)) {
+  if (!extractors) {
+    notes.push(
+      "note: re-extraction from the raw files runs only from the command line (npm run leads:verify-ingestion); skipped here."
+    );
+  } else if (fs.existsSync(row.source_folder)) {
+    const { extractSpreadsheets, extractDocuments, extractGenericPdfs } = extractors;
     const okFiles = row.files.filter((f) => f.status === "ok");
     const byExt = (exts: string[]) =>
       okFiles

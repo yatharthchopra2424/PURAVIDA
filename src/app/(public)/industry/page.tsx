@@ -92,7 +92,7 @@ export default function IndustryPage() {
             </div>
 
             <div>
-              <span className="mb-4 inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-orange-500">
+              <span className="mb-4 inline-block text-xs font-extrabold uppercase tracking-[0.14em] text-orange-700">
                 Industry
               </span>
               <h2 className="font-heading text-3xl font-black tracking-tight text-emerald-600 sm:text-4xl">
@@ -134,7 +134,7 @@ export default function IndustryPage() {
       <section className="bg-gradient-to-b from-white to-emerald-50/50 py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mx-auto mb-14 max-w-2xl text-center">
-            <span className="mb-3 inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-orange-500">
+            <span className="mb-3 inline-block text-xs font-extrabold uppercase tracking-[0.14em] text-orange-700">
               Segments
             </span>
             <h2 className="font-heading text-3xl font-black tracking-tight text-emerald-600 sm:text-4xl">

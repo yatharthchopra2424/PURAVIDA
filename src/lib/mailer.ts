@@ -43,6 +43,7 @@
  */
 
 import { randomUUID } from "node:crypto";
+import { sendRawSmtp, verifySmtp } from "@/lib/smtp-socket";
 import nodemailer, { type Transporter } from "nodemailer";
 
 /**
@@ -127,14 +128,24 @@ export function isMailerConfigured(identity: MailIdentity = "domestic"): boolean
 const cached: Partial<Record<MailIdentity, Transporter>> = {};
 
 /**
- * Pooled transport, one per identity.
- *
- * A campaign batch sends many messages per invocation, and opening a
- * fresh TLS connection for each is both slow and a good way to trip a
- * provider's connection-rate limit.
+ * True on Cloudflare Workers. A Worker may not reuse a socket opened while
+ * handling a different request ("Cannot perform I/O on behalf of a different
+ * request"), so a pooled transport kept in module scope would fail on the
+ * second request that reaches the same isolate.
  */
-export function getTransport(identity: MailIdentity = "domestic"): Transporter {
-  const existing = cached[identity];
+const onWorkers =
+  typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers";
+
+/**
+ * SMTP transport for one identity.
+ *
+ * On a Node server it is pooled and cached: a campaign batch sends many
+ * messages per invocation, and opening a fresh TLS connection for each is
+ * slow and can trip a provider's connection-rate limit. On Workers each
+ * message gets its own short-lived connection (see `onWorkers`).
+ */
+export async function getTransport(identity: MailIdentity = "domestic"): Promise<Transporter> {
+  const existing = onWorkers ? undefined : cached[identity];
   if (existing) return existing;
 
   const config = getMailerConfig(identity);
@@ -147,9 +158,7 @@ export function getTransport(identity: MailIdentity = "domestic"): Transporter {
     port: config.port,
     secure: config.secure,
     auth: { user: config.user, pass: config.pass },
-    pool: true,
-    maxConnections: 3,
-    maxMessages: 100,
+    ...(onWorkers ? {} : { pool: true as const, maxConnections: 3, maxMessages: 100 }),
     // A hung SMTP connection must not hold a serverless invocation open
     // until the platform kills it mid-batch.
     connectionTimeout: 15_000,
@@ -157,7 +166,7 @@ export function getTransport(identity: MailIdentity = "domestic"): Transporter {
     socketTimeout: 30_000,
   });
 
-  cached[identity] = transport;
+  if (!onWorkers) cached[identity] = transport;
   return transport;
 }
 
@@ -172,7 +181,12 @@ export async function verifyTransport(
     };
   }
   try {
-    await getTransport(identity).verify();
+    if (onWorkers) {
+      const config = getMailerConfig(identity)!;
+      await verifySmtp(config);
+      return { ok: true };
+    }
+    await (await getTransport(identity)).verify();
     return { ok: true };
   } catch (err) {
     return { ok: false, error: err instanceof Error ? err.message : String(err) };
@@ -223,7 +237,7 @@ export async function sendMail(options: SendMailOptions): Promise<SendResult> {
     throw new Error(`${PREFIX[identity].label} is not configured`);
   }
 
-  const info = await getTransport(identity).sendMail({
+  const mail = {
     from: { name: config.fromName, address: config.fromEmail },
     to: options.toName
       ? { name: sanitizeHeaderValue(options.toName), address: options.to }
@@ -252,8 +266,17 @@ export async function sendMail(options: SendMailOptions): Promise<SendResult> {
       "X-Mailer": undefined,
       ...options.headers,
     },
-  });
+  };
 
+  if (onWorkers) {
+    // nodemailer builds the message; the Workers socket client delivers it
+    // (see src/lib/smtp-socket.ts for why).
+    const built = await nodemailer.createTransport({ streamTransport: true, buffer: true }).sendMail(mail);
+    await sendRawSmtp(config, { from: config.fromEmail, to: [options.to] }, (built.message as Buffer).toString("utf8"));
+    return { messageId: built.messageId };
+  }
+
+  const info = await (await getTransport(identity)).sendMail(mail);
   return { messageId: info.messageId };
 }
 

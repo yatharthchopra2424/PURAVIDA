@@ -32,14 +32,13 @@ const supabaseHost = (() => {
  */
 const csp = [
   "default-src 'self'",
-  // va.vercel-scripts.com serves the Speed Insights / Analytics loader
-  // (the dev-mode debug build fetches it directly; production is
-  // same-origin via Vercel's rewrite, but harmless to allow either way).
-  `script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com${isDev ? " 'unsafe-eval'" : ""}`,
+  // static.cloudflareinsights.com serves the Cloudflare Web Analytics
+  // beacon, which Cloudflare injects when Web Analytics is on for the zone.
+  `script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' blob: data: https://${supabaseHost}`,
   "font-src 'self' data:",
-  `connect-src 'self' https://${supabaseHost} wss://${supabaseHost} https://vitals.vercel-insights.com${isDev ? " ws://localhost:*" : ""}`,
+  `connect-src 'self' https://${supabaseHost} wss://${supabaseHost} https://cloudflareinsights.com${isDev ? " ws://localhost:*" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -86,7 +85,7 @@ const nextConfig = {
     // everywhere else.
     qualities: [75, 82],
     // 60s was needlessly short — these assets are content-addressed and
-    // change rarely, so re-optimising hourly wasted Vercel image quota.
+    // change rarely, so re-optimising hourly wasted image-transformation quota.
     minimumCacheTTL: 60 * 60 * 24 * 30,
     remotePatterns: [
       {
@@ -118,8 +117,8 @@ const nextConfig = {
       // serves that immutably, and overriding it triggers a build
       // warning ("can break Next.js development behavior") in v16.
       {
-        // Only the real domain may be indexed. Vercel's own preview/deployment addresses
-        // (*.vercel.app) serve the same pages, and Search Console has already crawled one:
+        // Only the real domain may be indexed. Hosting addresses (*.workers.dev, and the
+        // old *.vercel.app) serve the same pages, and Search Console has already crawled one:
         // duplicate content that competes with the real site. Every non-production host
         // is told not to index.
         source: "/:path*",

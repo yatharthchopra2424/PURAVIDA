@@ -160,6 +160,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     related: [
+      { label: "Herbal extract exporter from India", href: "/herbal-extract-exporter-india" },
       { label: "Request an export quote", href: "/contact#quote" },
       { label: "Facility and registrations", href: "/facility" },
     ],
@@ -202,6 +203,7 @@ export const GUIDES: Guide[] = [
     ],
     related: [
       { label: "Encapsulated oleoresins", href: "/encapsulated-oleoresins" },
+      { label: "Oleoresin manufacturer in India", href: "/oleoresin-manufacturer-india" },
       { label: "Essential oils", href: "/products/essential-oils" },
     ],
   },
@@ -242,6 +244,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     related: [
+      { label: "Standardised botanical extracts: manufacturer", href: "/standardised-botanical-extracts" },
       { label: "HPLC, UV and gravimetric: reading a COA", href: "/guides/hplc-vs-uv-vs-gravimetric-coa" },
       { label: "Herbal extracts", href: "/products/herbal-extracts" },
     ],

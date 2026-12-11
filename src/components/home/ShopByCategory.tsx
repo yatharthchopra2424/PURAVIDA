@@ -25,7 +25,7 @@ export function ShopByCategory({ categories }: { categories: Category[] }) {
   }
 
   return (
-    <section className="py-20 lg:py-28">
+    <section className="py-12 lg:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
           subtitle="Shop By Category"
@@ -107,11 +107,11 @@ export function ShopByCategory({ categories }: { categories: Category[] }) {
             {categories.map((cat, idx) => {
               const isActive = idx === featuredIdx;
               return (
-                <button
+                <div
                   key={cat.slug}
                   onClick={() => setFeaturedIdx(idx)}
                   className={`
-                    group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-white p-6 text-left
+                    group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border bg-white p-6 text-left
                     transition-all duration-300 hover:shadow-lg
                     ${isActive
                       ? "border-emerald/50 shadow-md ring-2 ring-emerald/20"
@@ -133,19 +133,19 @@ export function ShopByCategory({ categories }: { categories: Category[] }) {
                       {cat.label}
                     </Badge>
                     <h4 className={`mb-2 text-sm font-bold transition-colors ${isActive ? "text-emerald" : "text-gray-900 group-hover:text-emerald"}`}>
-                      {cat.name}
+                      <button type="button" aria-pressed={isActive} className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-emerald focus-visible:after:rounded-2xl">{cat.name}</button>
                     </h4>
                     <p className="text-xs leading-relaxed text-gray-500 line-clamp-2">
                       {cat.description}
                     </p>
                   </div>
-                  <div className={`relative z-10 mt-4 flex items-center text-xs font-semibold transition-colors ${isActive ? "text-orange-600" : "text-orange-500 group-hover:text-orange-600"}`}>
-                    <Link href={`/products/${cat.slug}`} onClick={(e) => e.stopPropagation()} className="flex items-center">
+                  <div className={`relative z-10 mt-4 flex items-center text-xs font-semibold transition-colors ${isActive ? "text-orange-600" : "text-orange-700 group-hover:text-orange-600"}`}>
+                    <Link href={`/products/${cat.slug}`} onClick={(e) => e.stopPropagation()} className="relative z-20 flex min-h-11 items-center">
                       Explore
                       <ArrowRight className="ml-1 h-3 w-3 transition-transform group-hover:translate-x-1" />
                     </Link>
                   </div>
-                </button>
+                </div>
               );
             })}
           </div>

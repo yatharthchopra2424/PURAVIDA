@@ -42,7 +42,7 @@ export function StickyQuoteBar({ product, watchId }: { product: Product; watchId
             <button
               type="button"
               onClick={() => addItem(product)}
-              className="btn-shine inline-flex h-11 flex-shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-5 text-sm font-bold text-white shadow-lg shadow-orange-500/25 active:scale-[0.97]"
+              className="btn-shine inline-flex h-11 flex-shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-orange-700 to-orange-800 px-5 text-sm font-bold text-white shadow-lg shadow-orange-500/25 active:scale-[0.97]"
             >
               Request quote <Send className="h-4 w-4" aria-hidden="true" />
             </button>

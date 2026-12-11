@@ -2,6 +2,7 @@
 
 import { ReactLenis, type LenisRef } from "lenis/react";
 import { useEffect, useRef } from "react";
+import { useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -13,6 +14,8 @@ export function SmoothScrollProvider({
   children: React.ReactNode;
 }) {
   const lenisRef = useRef<LenisRef>(null);
+  // Visitors who ask their system for less motion get the browser's native scrolling.
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     function update(time: number) {
@@ -40,7 +43,7 @@ export function SmoothScrollProvider({
       options={{
         lerp: 0.08,
         duration: 1.2,
-        smoothWheel: true,
+        smoothWheel: !reduce,
         autoRaf: false,
       }}
     >

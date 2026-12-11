@@ -33,7 +33,7 @@ export function SectionHeading({
         <span
           className={cn(
             "mb-3 inline-block text-xs font-extrabold uppercase tracking-widest",
-            light ? "text-emerald-300" : "text-orange-500"
+            light ? "text-emerald-300" : "text-orange-700"
           )}
         >
           {subtitle}

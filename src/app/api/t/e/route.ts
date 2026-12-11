@@ -6,7 +6,7 @@ import { classifySource } from "@/lib/traffic";
 export const dynamic = "force-dynamic";
 
 const EventSchema = z.object({
-  event: z.enum(["pageview", "add_to_quote", "quote_open", "form_start", "form_submit", "amazon_click", "whatsapp_click"]),
+  event: z.enum(["pageview", "add_to_quote", "quote_open", "form_start", "form_submit", "amazon_click", "whatsapp_click", "chat_open", "chat_message", "popup_view", "popup_submit", "guide_cta_click"]),
   path: z.string().max(300).regex(/^\//),
   sid: z.string().max(40).optional().nullable(),
   referrer: z.string().max(500).optional().nullable(),

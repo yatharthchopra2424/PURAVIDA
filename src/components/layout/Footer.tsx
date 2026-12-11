@@ -18,7 +18,7 @@ export async function Footer() {
   const categories = await fetchCategories();
 
   return (
-    <footer className="border-t border-emerald-700 bg-emerald text-emerald-50">
+    <footer className="border-t border-emerald-900 bg-emerald-800 text-emerald-50">
       {/* Main Footer */}
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
@@ -66,6 +66,9 @@ export async function Footer() {
                 { label: "Industry", href: "/industry" },
                 { label: "Our Products", href: "/products" },
                 { label: "Encapsulated Oleoresins", href: "/encapsulated-oleoresins" },
+                { label: "Oleoresin Manufacturer India", href: "/oleoresin-manufacturer-india" },
+                { label: "Export from India", href: "/herbal-extract-exporter-india" },
+                { label: "Standardised Extracts", href: "/standardised-botanical-extracts" },
                 { label: "Buyer Guides", href: "/guides" },
                 { label: "Selvasoul Fiber Blend (Amazon)", href: "/selvasoul-digestive-fiber-blend" },
                 { label: "Contact", href: "/contact" },
@@ -149,8 +152,8 @@ export async function Footer() {
             </ul>
 
             {/* Legal */}
-            <div className="mt-4 space-y-1 rounded-lg bg-emerald-800/50 p-3">
-              <p className="text-[11px] text-emerald-200">
+            <div className="mt-4 space-y-1 rounded-lg bg-black/20 p-3">
+              <p className="text-[11px] text-emerald-100">
                 GST: {COMPANY.gst}
               </p>
               {/* IEC removed with the placeholder value — restore this
@@ -162,7 +165,7 @@ export async function Footer() {
 
       {/* Bottom Bar */}
       <div className="border-t border-emerald-700">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-4 text-xs text-emerald-200 sm:flex-row sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-4 text-xs text-emerald-100 sm:flex-row sm:px-6">
           <p>&copy; {currentYear} {COMPANY.name}. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <span>India &amp; Export</span>

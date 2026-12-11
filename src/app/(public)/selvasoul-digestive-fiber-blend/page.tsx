@@ -138,7 +138,7 @@ export default function SelvasoulPage() {
       <JsonLd data={schema} />
 
       {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-emerald-50/70 via-white to-white pb-16 pt-[10rem] lg:pb-24 lg:pt-[12.5rem]">
+      <section className="relative overflow-hidden bg-gradient-to-b from-emerald-50/70 via-white to-white pb-16 pt-28 lg:pb-24 lg:pt-32">
         <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-40 h-[28rem] w-[28rem] rounded-full bg-emerald-100/60 blur-3xl" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
           <div className="order-2 lg:order-1">
@@ -275,20 +275,20 @@ export default function SelvasoulPage() {
               </figure>
             ))}
           </div>
-          <dl className="mt-10 grid gap-4 text-sm sm:grid-cols-3">
+          <div className="mt-10 grid gap-4 text-sm sm:grid-cols-3">
             <div className="flex gap-3 rounded-2xl border border-gray-100 p-4">
               <Package className="h-5 w-5 flex-shrink-0 text-emerald" aria-hidden="true" />
-              <div><dt className="font-semibold text-gray-900">Net weight</dt><dd className="text-gray-600">200 g</dd></div>
+              <dl><dt className="font-semibold text-gray-900">Net weight</dt><dd className="text-gray-600">200 g</dd></dl>
             </div>
             <div className="flex gap-3 rounded-2xl border border-gray-100 p-4">
               <ShieldCheck className="h-5 w-5 flex-shrink-0 text-emerald" aria-hidden="true" />
-              <div><dt className="font-semibold text-gray-900">Marketed by</dt><dd className="text-gray-600">{COMPANY.legalName}, New Delhi · FSSAI Lic. {COMPANY.fssaiLicense}</dd></div>
+              <dl><dt className="font-semibold text-gray-900">Marketed by</dt><dd className="text-gray-600">{COMPANY.legalName}, New Delhi · FSSAI Lic. {COMPANY.fssaiLicense}</dd></dl>
             </div>
             <div className="flex gap-3 rounded-2xl border border-gray-100 p-4">
               <Factory className="h-5 w-5 flex-shrink-0 text-emerald" aria-hidden="true" />
-              <div><dt className="font-semibold text-gray-900">Manufactured by</dt><dd className="text-gray-600">Lafiya Biotech, Mohali, Punjab (FSSAI licensed)</dd></div>
+              <dl><dt className="font-semibold text-gray-900">Manufactured by</dt><dd className="text-gray-600">Lafiya Biotech, Mohali, Punjab (FSSAI licensed)</dd></dl>
             </div>
-          </dl>
+          </div>
         </div>
       </section>
 

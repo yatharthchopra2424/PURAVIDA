@@ -40,7 +40,7 @@ export function ProductInsights({ product }: { product: Product }) {
           )}
           <Link
             href="/contact#quote"
-            className="btn-shine mt-5 inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-6 font-bold text-white shadow-lg shadow-orange-500/25 transition-all hover:-translate-y-0.5"
+            className="btn-shine mt-5 inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-orange-700 to-orange-800 px-6 font-bold text-white shadow-lg shadow-orange-500/25 transition-all hover:-translate-y-0.5"
           >
             Request a quote for {product.name} <Send className="h-4 w-4" aria-hidden="true" />
           </Link>

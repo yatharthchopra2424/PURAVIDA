@@ -37,7 +37,7 @@ export function ProductDetailClient({
   const hasRealImage = product.image !== PRODUCT_FALLBACK_IMAGE;
 
   return (
-    <div className="pb-12 pt-[9.5rem] lg:pb-20 lg:pt-[11.5rem]">
+    <div className="pb-12 pt-28 lg:pb-20 lg:pt-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="no-scrollbar mb-8 flex items-center gap-2 overflow-x-auto whitespace-nowrap text-sm text-gray-500">
@@ -137,10 +137,11 @@ export function ProductDetailClient({
               <SpecRow label="Category" value={product.category} />
             </div>
 
-            {/* Applications */}
+            {/* Typical uses: worded as support, never as treatment (src/lib/application-wording.ts) */}
+            {product.applications.length > 0 && (
             <div className="mb-8">
-              <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-gray-400">
-                Applications
+              <h3 className="mb-3 text-sm font-semibold text-gray-600">
+                Typical uses and traditional support areas
               </h3>
               <div className="flex flex-wrap gap-2">
                 {product.applications.map((app) => (
@@ -152,7 +153,11 @@ export function ProductDetailClient({
                   </span>
                 ))}
               </div>
+              <p className="mt-3 text-xs leading-relaxed text-gray-600">
+                These describe how formulators commonly use this ingredient. They are not claims about any finished product; check the rules of your market before labelling.
+              </p>
             </div>
+            )}
 
             {/* Quality Assurance */}
             <div className="mb-8 rounded-xl bg-gray-50 p-5">
@@ -210,7 +215,7 @@ export function ProductDetailClient({
               </h2>
               <Link
                 href={`/products/${category.slug}`}
-                className="text-sm font-semibold text-orange-500 hover:text-orange-600"
+                className="text-sm font-semibold text-orange-700 hover:text-orange-600"
               >
                 View All <ArrowRight className="ml-1 inline h-4 w-4" />
               </Link>
@@ -230,7 +235,7 @@ export function ProductDetailClient({
 function SpecRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-lg border border-gray-100 bg-white p-3">
-      <p className="text-[11px] font-medium uppercase tracking-wider text-gray-400">
+      <p className="text-[11px] font-medium uppercase tracking-wider text-gray-500">
         {label}
       </p>
       <p className="mt-0.5 text-sm font-semibold text-gray-900">{value}</p>

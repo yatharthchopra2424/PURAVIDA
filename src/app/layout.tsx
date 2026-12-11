@@ -1,7 +1,6 @@
+import { OG_SIZE, SITE_OG_ALT, SITE_OG_PATH } from "@/lib/og-cards";
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter } from "next/font/google";
-import { SpeedInsights } from "@vercel/speed-insights/next";
-import { SiteAnalytics } from "@/components/providers/SiteAnalytics";
 import "./globals.css";
 
 import { SITE_URL } from "@/lib/site";
@@ -41,11 +40,11 @@ export const metadata: Metadata = {
   // crawlers and social scrapers cannot resolve.
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "PuraVida Natural — Premium Botanical Extracts & Ingredients",
+    default: "PuraVida Natural India: Herbal Extracts & Oleoresins",
     template: "%s | PuraVida Natural",
   },
   description:
-    "Supplier and exporter of standardised herbal extracts, essential oils, oleoresins and nutraceuticals from New Delhi. 14+ years of experience. FSSAI licensed.",
+    "Manufacturer, supplier and exporter of standardised herbal extracts, essential oils, oleoresins and nutraceuticals from New Delhi. 14+ years of experience. FSSAI licensed.",
   keywords: [
     "herbal extracts",
     "essential oils",
@@ -53,7 +52,7 @@ export const metadata: Metadata = {
     "botanical ingredients",
     "nutraceuticals",
     "PuraVida Natural",
-    "bulk botanical supplier",
+    "bulk botanical manufacturer",
   ],
   authors: [{ name: "PuraVida Natural" }],
   alternates: {
@@ -66,13 +65,15 @@ export const metadata: Metadata = {
     url: "/",
     title: "PuraVida Natural — Premium Botanical Extracts & Ingredients",
     description:
-      "250+ botanical ingredients: herbal extracts, essential oils, oleoresins and nutraceuticals. Supplying India and export markets.",
+      "250+ botanical ingredients: herbal extracts, essential oils, oleoresins and nutraceuticals. Manufactured in India for India and export markets.",
+    images: [{ url: SITE_OG_PATH, width: OG_SIZE.width, height: OG_SIZE.height, alt: SITE_OG_ALT }],
   },
   twitter: {
     card: "summary_large_image",
     title: "PuraVida Natural — Premium Botanical Extracts & Ingredients",
     description:
-      "250+ botanical ingredients: herbal extracts, essential oils, oleoresins and nutraceuticals. Supplying India and export markets.",
+      "250+ botanical ingredients: herbal extracts, essential oils, oleoresins and nutraceuticals. Manufactured in India for India and export markets.",
+    images: [SITE_OG_PATH],
   },
   // icon.png / apple-icon.png / favicon.ico in this directory are picked
   // up automatically by Next's file-based metadata convention — no
@@ -117,8 +118,6 @@ export default function RootLayout({
     <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable}`}>
       <body className="font-sans antialiased bg-surface text-gray-900">
         {children}
-        <SpeedInsights />
-        <SiteAnalytics />
       </body>
     </html>
   );

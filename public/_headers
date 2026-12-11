@@ -1,0 +1,26 @@
+# Cloudflare static-asset headers (read by Workers Static Assets, never served).
+# Pages and API routes are not affected: their headers come from next.config.mjs.
+
+# Build output with content hashes in the file name: safe to cache for a year.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Share cards: regenerated on each deploy, names stay the same.
+/og/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Product, factory and hero photos, icons and fonts: change rarely.
+/product_images/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/images/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/herosectioncarousel/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/Factory_Images/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/icons/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+# Certificates and product lists (PDFs): one day, then re-check.
+/Product%20List%20&%20Certificates/*
+  Cache-Control: public, max-age=86400

@@ -19,9 +19,9 @@ import { COMPANY } from "@/lib/constants";
 import { businessProfile } from "@/data/navigation";
 
 export const metadata: Metadata = {
-  title: "Our Story",
+  title: { absolute: "About PuraVida Natural: Exporter from New Delhi" },
   description:
-    "Mankind has always turned back to Mother Earth for disease free pure & simple Life – Pura Vida. Learn how PuraVida Natural serves humanity through the genius of Ayurveda.",
+    "PuraVida Natural is a manufacturer, supplier and exporter of botanical extracts, oleoresins and nutraceuticals from New Delhi, with 14+ years of team experience. Read our story.",
   alternates: { canonical: "/about" },
   openGraph: {
     type: "website",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 };
 
 const STORY_IMAGES = [
-  { src: "/images/b1.webp", alt: "Natural botanical ingredients sourced for Ayurvedic formulations", span: "col-span-1" },
+  { src: "/images/b1.webp", alt: "Natural botanical raw materials used in Ayurvedic formulations", span: "col-span-1" },
   { src: "/images/middile2.webp", alt: "Traditional Ayurvedic herbs, oils and preparations", span: "col-span-1" },
   { src: "/images/b2.webp", alt: "Herbal extracts and botanical raw materials", span: "col-span-2" },
   { src: "/images/b3.webp", alt: "Medicinal flowers and plants used in Ayurveda", span: "col-span-1" },
@@ -56,7 +56,7 @@ const CAPABILITIES = [
   {
     icon: Sprout,
     image: "/Factory_Images/Pure ingredient Lab .webp",
-    title: "Pure ingredient sourcing",
+    title: "Raw material control",
     body: "Cooperative manufacturing across India's resource-rich states keeps raw material quality consistent.",
   },
 ];
@@ -79,7 +79,7 @@ export default function AboutPage() {
         // repeating it verbatim two blocks apart reads as an error.
         subtitle="Serving humanity through the genius of Ayurveda since 2000."
         image="/images/middile1.webp"
-        imageAlt="Fresh green botanical leaves — the source of PuraVida Natural's ingredients"
+        imageAlt="Fresh green botanical leaves — the raw material behind PuraVida Natural's ingredients"
         crumbs={[{ label: "Home", href: "/" }, { label: "Our Story" }]}
       />
 
@@ -92,7 +92,7 @@ export default function AboutPage() {
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mx-auto mb-14 max-w-3xl text-center">
-            <span className="mb-4 inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-orange-500">
+            <span className="mb-4 inline-block text-xs font-extrabold uppercase tracking-[0.14em] text-orange-700">
               Our Story
             </span>
             <h2 className="font-heading text-3xl font-black tracking-tight text-emerald-600 sm:text-4xl lg:text-[2.75rem]">
@@ -231,7 +231,7 @@ export default function AboutPage() {
       <section className="bg-gradient-to-b from-white to-emerald-50/50 py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mx-auto mb-14 max-w-3xl text-center">
-            <span className="mb-4 inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-orange-500">
+            <span className="mb-4 inline-block text-xs font-extrabold uppercase tracking-[0.14em] text-orange-700">
               What We Stand For
             </span>
             <h2 className="font-heading text-3xl font-black tracking-tight text-emerald-600 sm:text-4xl">
@@ -272,7 +272,7 @@ export default function AboutPage() {
       <section className="bg-white py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mx-auto mb-14 max-w-3xl text-center">
-            <span className="mb-4 inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-orange-500">
+            <span className="mb-4 inline-block text-xs font-extrabold uppercase tracking-[0.14em] text-orange-700">
               Facility &amp; Capability
             </span>
             <h2 className="font-heading text-3xl font-black tracking-tight text-emerald-600 sm:text-4xl">
@@ -342,7 +342,7 @@ export default function AboutPage() {
             </div>
 
             <div>
-              <span className="mb-4 inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-orange-500">
+              <span className="mb-4 inline-block text-xs font-extrabold uppercase tracking-[0.14em] text-orange-700">
                 Business Profile
               </span>
               <h2 className="font-heading text-3xl font-black tracking-tight text-emerald-600 sm:text-4xl">
@@ -357,7 +357,7 @@ export default function AboutPage() {
               <dl className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-emerald-100 bg-emerald-100 sm:grid-cols-2">
                 {businessProfile.map((item) => (
                   <div key={item.label} className="bg-white px-5 py-4">
-                    <dt className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                    <dt className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
                       {item.label}
                     </dt>
                     <dd className="mt-1 text-sm font-semibold text-gray-900">

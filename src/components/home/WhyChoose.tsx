@@ -58,10 +58,7 @@ export function WhyChoose() {
   return (
     <section className="py-12 lg:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="mb-10 text-center">
-          <span className="mb-2 inline-block text-xs font-extrabold uppercase tracking-widest text-orange-500">
-            Why Choose PuraVida
-          </span>
+        <div className="mb-8 text-center">
           <h2 className="text-2xl font-black tracking-tight sm:text-3xl lg:text-4xl text-emerald-600">
             More Than a Supplier—A Strategic Partner.
           </h2>
@@ -70,30 +67,26 @@ export function WhyChoose() {
           </p>
         </div>
 
-        <div ref={cardsRef} className="mt-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 justify-items-center md:justify-items-stretch">
+        <div ref={cardsRef}>
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-5">
             {whyChooseFeatures.map((feature) => (
               <MagneticWrapper
                 key={feature.title}
                 strength={0.15}
-                className="w-full max-w-[350px] md:max-w-none"
+                className="h-full w-full"
               >
                 <SpotlightCard
                   glow="rgba(207, 161, 83, 0.16)"
-                  className="feature-card group cursor-pointer rounded-[25px] border-2 bg-white p-8 opacity-0 transition-all duration-300 hover:-translate-y-2 h-full"
-                  style={{ 
-                    willChange: "transform, opacity",
-                    borderColor: '#a8c49a',
-                    boxShadow: '0 15px 30px rgba(168, 196, 154, 0.4)'
-                  }}
+                  className="feature-card group cursor-pointer h-full rounded-2xl border bg-white p-4 opacity-0 transition-all duration-300 hover:-translate-y-1 sm:p-6"
+                  style={{ willChange: "transform, opacity", borderColor: "#cfe0c4", boxShadow: "0 10px 24px -12px rgba(60, 100, 40, 0.35)" }}
                 >
-                  <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-lg bg-emerald-50 text-emerald transition-colors group-hover:bg-emerald group-hover:text-white mx-auto">
+                  <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-lg bg-emerald-50 text-emerald transition-colors group-hover:bg-emerald group-hover:text-white sm:mb-4 sm:h-12 sm:w-12">
                     {iconMap[feature.icon]}
                   </div>
-                  <h3 className="mb-3 text-lg font-bold text-center" style={{ color: '#cfa153' }}>
+                  <h3 className="mb-1.5 text-base font-bold text-emerald-800 sm:text-lg">
                     {feature.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-center" style={{ color: '#555555' }}>
+                  <p className="text-[13px] leading-relaxed text-gray-600 sm:text-sm">
                     {feature.description}
                   </p>
                 </SpotlightCard>

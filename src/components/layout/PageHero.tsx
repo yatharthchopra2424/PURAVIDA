@@ -52,7 +52,7 @@ export function PageHero({
         />
 
         {/* pt clears the fixed TopBar + Header stack */}
-        <div className="mx-auto w-full max-w-7xl px-4 pb-12 pt-[11rem] sm:px-6 lg:pb-16 lg:pt-[13rem]">
+        <div className="mx-auto w-full max-w-7xl px-4 pb-12 pt-28 sm:px-6 lg:pb-16 lg:pt-32">
           <div className="max-w-3xl">
             <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-white/90 backdrop-blur-sm">
               PuraVida Natural

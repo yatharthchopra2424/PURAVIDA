@@ -11,14 +11,14 @@ const config: Config = {
       colors: {
         surface: "#FAFAFA",
         emerald: {
-          DEFAULT: "#5a8f0c",
+          DEFAULT: "#4a7a0a",
           50: "#f0f6e5",
           100: "#e1edcb",
           200: "#c3db97",
           300: "#a5c963",
           400: "#87b72f",
-          500: "#5a8f0c",
-          600: "#51800b",
+          500: "#4a7a0a",
+          600: "#3f6a08",
           700: "#436a09",
           800: "#325007",
           900: "#213604",

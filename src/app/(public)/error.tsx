@@ -26,7 +26,7 @@ export default function Error({
   }, [error]);
 
   return (
-    <div className="flex min-h-[60vh] items-center justify-center px-4 pb-20 pt-[11rem] lg:pt-[13rem]">
+    <div className="flex min-h-[60vh] items-center justify-center px-4 pb-20 pt-28 lg:pt-32">
       <div className="mx-auto max-w-md text-center">
         <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50">
           <AlertTriangle className="h-6 w-6 text-amber-500" />
@@ -67,7 +67,7 @@ export default function Error({
         </p>
 
         {error.digest && (
-          <p className="mt-4 font-mono text-xs text-gray-400">
+          <p className="mt-4 font-mono text-xs text-gray-500">
             Reference: {error.digest}
           </p>
         )}

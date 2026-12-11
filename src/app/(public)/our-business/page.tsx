@@ -90,7 +90,7 @@ export default function OurBusinessPage() {
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
-              <span className="mb-4 inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-orange-500">
+              <span className="mb-4 inline-block text-xs font-extrabold uppercase tracking-[0.14em] text-orange-700">
                 What We Do
               </span>
               <h2 className="font-heading text-3xl font-black tracking-tight text-emerald-600 sm:text-4xl">
@@ -152,7 +152,7 @@ export default function OurBusinessPage() {
           {/* Product forms */}
           <div className="mt-20">
             <div className="mb-12 max-w-2xl">
-              <span className="mb-3 inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-orange-500">
+              <span className="mb-3 inline-block text-xs font-extrabold uppercase tracking-[0.14em] text-orange-700">
                 Product Forms
               </span>
               <h3 className="font-heading text-2xl font-black tracking-tight text-emerald-600 sm:text-3xl">

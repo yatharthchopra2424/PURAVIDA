@@ -2,6 +2,7 @@ import { fetchCatalogSnapshot } from "@/lib/catalog";
 import { COMPANY } from "@/lib/constants";
 import { absoluteUrl } from "@/lib/site";
 import { GUIDES } from "@/data/guides";
+import { LANDING_PAGES } from "@/data/landing-pages";
 
 /**
  * /llms.txt and /llms-full.txt: plain-markdown descriptions of the
@@ -34,7 +35,7 @@ export async function renderLlmsTxt(full: boolean): Promise<string> {
   const lines: string[] = [
     `# ${COMPANY.name}`,
     "",
-    `> ${COMPANY.legalName} is a New Delhi, India based supplier of standardised herbal extracts, essential oils, oleoresins and nutraceutical ingredients for manufacturers, brands and traders in India and abroad. It also markets the Selvasoul range of retail health supplements. Buyers request pricing, MOQ and specifications through the quote form.`,
+    `> ${COMPANY.legalName} is a New Delhi, India based manufacturer, supplier and exporter of standardised herbal extracts, essential oils, oleoresins and nutraceutical ingredients for manufacturers, brands and traders in India and abroad. It also markets the Selvasoul range of retail health supplements. Buyers request pricing, MOQ and specifications through the quote form.`,
     "",
     "## Company facts (verifiable)",
     ...facts(),
@@ -45,6 +46,7 @@ export async function renderLlmsTxt(full: boolean): Promise<string> {
     `- [Request a quote](${absoluteUrl("/contact")}): multi-product quote form, reply within one business day`,
     `- [Facility & certification](${absoluteUrl("/facility")}): registrations and quality process`,
     `- [Encapsulated oleoresins](${absoluteUrl("/encapsulated-oleoresins")}): free-flowing oleoresin powders for masala, seasoning and tea blends`,
+    ...LANDING_PAGES.map((l) => `- [${l.h1}](${absoluteUrl(`/${l.slug}`)}): ${l.description}`),
     `- [Selvasoul Digestive Fiber Blend](${absoluteUrl("/selvasoul-digestive-fiber-blend")}): retail isabgol & saunf supplement sold on Amazon India`,
     `- [About](${absoluteUrl("/about")})`,
     "",

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { fetchCatalogSnapshot } from "@/lib/catalog";
 import { absoluteUrl } from "@/lib/site";
 import { GUIDES } from "@/data/guides";
+import { LANDING_PAGES } from "@/data/landing-pages";
 import type { Category, Product } from "@/types";
 
 // Regenerate hourly rather than pinning the catalog at build time.
@@ -25,6 +26,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(g.published),
       changeFrequency: "monthly" as const,
       priority: 0.7,
+    })),
+    ...LANDING_PAGES.map((l) => ({
+      url: absoluteUrl(`/${l.slug}`),
+      lastModified: new Date(l.published),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
     })),
     { url: absoluteUrl("/encapsulated-oleoresins"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/selvasoul-digestive-fiber-blend"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },

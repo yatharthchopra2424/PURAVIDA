@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import fs from "fs";
-import path from "path";
+import attributionsJson from "../../../../public/product_images/COMMONS-ATTRIBUTION.json";
 import { PageHero } from "@/components/layout/PageHero";
 
 export const metadata: Metadata = {
@@ -24,17 +23,7 @@ type AttributionEntry = {
 };
 
 function loadAttributions(): Record<string, AttributionEntry> {
-  try {
-    const filePath = path.join(
-      process.cwd(),
-      "public",
-      "product_images",
-      "COMMONS-ATTRIBUTION.json"
-    );
-    return JSON.parse(fs.readFileSync(filePath, "utf8"));
-  } catch {
-    return {};
-  }
+  return attributionsJson as Record<string, AttributionEntry>;
 }
 
 export default function ImageCreditsPage() {

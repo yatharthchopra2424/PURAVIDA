@@ -7,7 +7,7 @@
 export default function Loading() {
   return (
     <div
-      className="flex min-h-[60vh] items-center justify-center px-4 pb-20 pt-[11rem] lg:pt-[13rem]"
+      className="flex min-h-[60vh] items-center justify-center px-4 pb-20 pt-28 lg:pt-32"
       role="status"
       aria-live="polite"
       aria-busy="true"

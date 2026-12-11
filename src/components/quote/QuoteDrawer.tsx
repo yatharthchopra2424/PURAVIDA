@@ -124,7 +124,7 @@ export function QuoteDrawer() {
                       </div>
                       <button
                         onClick={() => removeItem(line.product.id)}
-                        className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-red-50 hover:text-red-500"
+                        className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-red-50 hover:text-red-500"
                         aria-label={`Remove ${line.product.name}`}
                       >
                         <Trash2 className="h-4 w-4" />
@@ -141,7 +141,7 @@ export function QuoteDrawer() {
                 href="/contact#quote"
                 onClick={() => close()}
                 aria-disabled={items.length === 0}
-                className={`btn-shine group relative flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-base font-bold text-white shadow-lg shadow-orange-500/30 transition-all hover:shadow-xl hover:shadow-orange-500/40 active:scale-[0.98] ${
+                className={`btn-shine group relative flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-orange-700 to-orange-800 text-base font-bold text-white shadow-lg shadow-orange-500/30 transition-all hover:shadow-xl hover:shadow-orange-500/40 active:scale-[0.98] ${
                   items.length === 0 ? "pointer-events-none opacity-50" : ""
                 }`}
               >

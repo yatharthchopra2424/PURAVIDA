@@ -23,7 +23,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "btn-shine bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-lg shadow-orange-500/25 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-orange-500/40 focus-visible:ring-orange-500",
+          "btn-shine bg-gradient-to-r from-orange-700 to-orange-800 text-white shadow-lg shadow-orange-500/25 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-orange-500/40 focus-visible:ring-orange-500",
         secondary:
           "btn-shine bg-emerald text-white shadow-lg shadow-emerald/25 hover:-translate-y-0.5 hover:bg-emerald-600 hover:shadow-xl hover:shadow-emerald/35 focus-visible:ring-emerald",
         // A bare 2px outline on a pale background reads as disabled.

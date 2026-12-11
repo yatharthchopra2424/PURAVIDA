@@ -14,21 +14,21 @@ const slides = [
     id: 0,
     image: "/herosectioncarousel/Ancient%20Meets%20Modern.webp",
     headline: ["CURED BY NATURE.", "PERFECTED BY SCIENCE."],
-    sub: "State-of-the-art extraction processes that preserve nature's most potent bioactive compounds.",
+    sub: "Standardised herbal extracts, oleoresins and nutraceutical ingredients. Bulk supply from New Delhi to India and export markets.",
     align: "left" as const,
   },
   {
     id: 2,
     image: "/herosectioncarousel/Herbal%20Extraction.webp",
     headline: ["PURE BOTANICAL", "EXCELLENCE"],
-    sub: "Standardized extracts that capture the full healing spectrum of the world's most revered medicinal plants.",
+    sub: "Botanical extracts with a stated marker and test method, and a certificate of analysis for every batch on request.",
     align: "left" as const,
   },
   {
     id: 3,
     image: "/herosectioncarousel/HPLCs.-factory.webp",
     headline: ["PRECISION AT", "EVERY STAGE"],
-    sub: "Advanced HPLC analytics and rigorous quality protocols ensuring uncompromised purity and potency.",
+    sub: "Specifications confirmed by analysis, with samples and a certificate of analysis before you commit.",
     align: "center" as const,
   },
 ];
@@ -306,7 +306,7 @@ export function HeroCarousel() {
                   (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
                 }}
               >
-                <span className="relative z-10">Discover Extracts</span>
+                <span className="relative z-10">Browse products</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
 
@@ -342,7 +342,7 @@ export function HeroCarousel() {
                 }}
               >
                 <Mail className="w-4 h-4 transition-transform group-hover:scale-110" />
-                <span>Send Inquiry</span>
+                <span>Request a quote</span>
               </Link>
             </motion.div>
           </motion.div>

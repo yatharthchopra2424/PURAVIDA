@@ -69,7 +69,7 @@ export function StatsStrip() {
                 </span>
               )}
             </div>
-            <span className="mt-1 text-[10px] font-medium uppercase tracking-widest text-gray-400 sm:text-xs">
+            <span className="mt-1 text-[10px] font-medium uppercase tracking-widest text-gray-500 sm:text-xs">
               {stat.label}
             </span>
           </div>

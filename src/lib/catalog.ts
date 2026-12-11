@@ -1,6 +1,7 @@
 import { Category, Product, QualityBadge } from "@/types";
 import { getProductImageUrl, getSupabaseServerClient } from "@/lib/supabase";
 import { PRODUCT_FALLBACK_IMAGE as FALLBACK_IMAGE } from "@/lib/constants";
+import { applicationSentence, softenApplications } from "@/lib/application-wording";
 /**
  * Description for products that have none yet (243 of 256 in Sep 2026).
  *
@@ -16,7 +17,7 @@ function buildDescription(row: ProductRow, categoryName: string | undefined): st
   const name = row.name.trim();
   const botanical = row.botanical_name?.trim();
   const active = (row.concentration ? `${row.active_ingredient} ${row.concentration}` : row.active_ingredient)?.trim();
-  const apps = (row.applications ?? []).filter(Boolean).slice(0, 4);
+  const apps = softenApplications(row.applications);
   const cat = (categoryName ?? "").toLowerCase();
 
   const from = botanical ? ` from ${botanical}` : "";
@@ -30,8 +31,8 @@ function buildDescription(row: ProductRow, categoryName: string | undefined): st
   } else {
     first = `${name} is a standardised herbal extract${from}${active ? `, standardised to ${active}` : ""}.`;
   }
-  const uses = apps.length ? ` Typical application areas: ${apps.join(", ")}.` : "";
-  return `${first}${uses} PuraVida Natural supplies ${name} in bulk from New Delhi to manufacturers and brands in India and for export, with a certificate of analysis for each batch on request.`;
+  const uses = apps.length ? ` ${applicationSentence(apps)}` : "";
+  return `${first}${uses} PuraVida Natural manufactures and supplies ${name} in bulk from New Delhi to manufacturers and brands in India and for export, with a certificate of analysis for each batch on request.`;
 }
 
 type CategoryRow = {
@@ -104,7 +105,7 @@ const mapProductRow = (
     activeIngredient: row.active_ingredient || undefined,
     activeCompound: row.active_compound || undefined,
     concentration: row.concentration || undefined,
-    applications: row.applications || [],
+    applications: softenApplications(row.applications),
     description: row.description?.trim() || buildDescription(row, category?.name),
     image: row.image_path ? getProductImageUrl(row.image_path) : FALLBACK_IMAGE,
     qualityBadges: row.quality_badges || [],

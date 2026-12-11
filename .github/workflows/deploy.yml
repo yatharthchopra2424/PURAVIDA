@@ -1,0 +1,85 @@
+name: Deploy to Cloudflare
+
+# Builds the site with OpenNext and deploys the Worker "puravida-web".
+# Runs on every push to main, on a "catalog-change" dispatch sent by the
+# admin panel when a product or category changes (src/lib/deploy-hook.ts),
+# and by hand from the Actions tab.
+#
+# Repository secrets needed (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN           token from the "Edit Cloudflare Workers" template
+#   CLOUDFLARE_ACCOUNT_ID          d5470bbbaeb9c16b7e86a59732239b08
+#   NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY
+#   ADMIN_EMAILS
+# Runtime secrets live on the Worker itself (wrangler secret put), not here.
+
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [catalog-change]
+  workflow_dispatch:
+
+# Deploys run one at a time; a newer one waits instead of cancelling a half-finished upload.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      # Until CLOUDFLARE_API_TOKEN is added, skip instead of failing every push.
+      - name: Check deploy token
+        id: gate
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice::CLOUDFLARE_API_TOKEN is not set; skipping the Cloudflare deploy."; fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.ok == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.ok == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.gate.outputs.ok == 'true'
+        run: npm ci
+
+      - name: Build Worker bundle
+        if: steps.gate.outputs.ok == 'true'
+        run: npm run cf:build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://www.puravidanaturalindia.com
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          ADMIN_EMAILS: ${{ secrets.ADMIN_EMAILS }}
+          NEXT_TELEMETRY_DISABLED: 1
+
+      - name: Deploy
+        if: steps.gate.outputs.ok == 'true'
+        run: npx opennextjs-cloudflare deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Check the live site
+        if: steps.gate.outputs.ok == 'true'
+        env:
+          # Before the domain points at Cloudflare, set the repository variable
+          # SITE_CHECK_URL to the workers.dev address; remove it after cut-over.
+          SITE: ${{ vars.SITE_CHECK_URL || 'https://www.puravidanaturalindia.com' }}
+        run: |
+          for path in / /products /sitemap.xml /robots.txt /llms.txt "/api/health?db=1"; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "$SITE$path")
+            echo "$code $path"
+            [ "$code" = "200" ] || exit 1
+          done

@@ -74,7 +74,7 @@ video {
   background: #FAFAFA;
 }
 ::-webkit-scrollbar-thumb {
-  background: #5a8f0c;
+  background: #4a7a0a;
   border-radius: 3px;
 }
 
@@ -99,7 +99,7 @@ video {
   background: linear-gradient(
     135deg,
     #2b6f2b 0%,
-    #5a8f0c 45%,
+    #4a7a0a 45%,
     #9fcf3a 55%,
     #4c7e0c 100%
   );
@@ -334,7 +334,7 @@ video {
 
 .filter-scroll:hover::-webkit-scrollbar-thumb,
 .filter-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: #5a8f0c;
+  background-color: #4a7a0a;
   background-clip: content-box;
 }
 

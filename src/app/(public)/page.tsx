@@ -4,8 +4,8 @@ import { WhyChoose } from "@/components/home/WhyChoose";
 import { ShopByCategory } from "@/components/home/ShopByCategory";
 import { ProductCarousel } from "@/components/home/ProductRange";
 import { CompanyInfo } from "@/components/home/CompanyInfo";
-import { AboutSection } from "@/components/home/AboutSection";
 import { ProofBar, CredentialsTicker, ExportSection, TransparencySection, QuoteBand } from "@/components/home/TrustSections";
+import { BuyerResources } from "@/components/home/BuyerResources";
 import { fetchCatalogSnapshot } from "@/lib/catalog";
 
 // ISR: serve from the CDN and regenerate hourly instead of querying
@@ -20,19 +20,18 @@ export default async function HomePage() {
       <HeroCarousel />
       <ProofBar productCount={products.length} />
       <CredentialsTicker />
-      {/* Brand story sits directly under the hero — everything below it
-          shifts down. Kept outside the parallax wrapper so its own
-          gradient reads cleanly. */}
-      <WelcomeSection />
       <div className="parallax-bg-desktop relative responsive-container" style={{ backgroundImage: "url('/images/Product%20Card%20Backgrounds.png')" }}>
-        <WhyChoose />
         <ShopByCategory categories={categories} />
         <ProductCarousel categories={categories} products={products} />
-        <CompanyInfo />
-        <AboutSection />
       </div>
       <ExportSection />
+      <div className="parallax-bg-desktop relative responsive-container" style={{ backgroundImage: "url('/images/Product%20Card%20Backgrounds.png')" }}>
+        <WhyChoose />
+      </div>
+      <WelcomeSection />
+      <CompanyInfo />
       <TransparencySection />
+      <BuyerResources />
       <QuoteBand productCount={products.length} />
     </>
   );

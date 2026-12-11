@@ -127,7 +127,7 @@ export default function FacilityPage() {
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="mb-4 inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-orange-500">
+            <span className="mb-4 inline-block text-xs font-extrabold uppercase tracking-[0.14em] text-orange-700">
               Certification
             </span>
             <h2 className="font-heading text-3xl font-black tracking-tight text-emerald-600 sm:text-4xl">
@@ -181,7 +181,7 @@ export default function FacilityPage() {
       <section className="bg-white py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mx-auto mb-14 max-w-2xl text-center">
-            <span className="mb-3 inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-orange-500">
+            <span className="mb-3 inline-block text-xs font-extrabold uppercase tracking-[0.14em] text-orange-700">
               Our Facility
             </span>
             <h2 className="font-heading text-3xl font-black tracking-tight text-emerald-600 sm:text-4xl">
@@ -236,7 +236,7 @@ export default function FacilityPage() {
       <section className="bg-gradient-to-b from-white to-emerald-50/50 py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mx-auto mb-14 max-w-2xl text-center">
-            <span className="mb-3 inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-orange-500">
+            <span className="mb-3 inline-block text-xs font-extrabold uppercase tracking-[0.14em] text-orange-700">
               Quality Process
             </span>
             <h2 className="font-heading text-3xl font-black tracking-tight text-emerald-600 sm:text-4xl">
@@ -297,9 +297,9 @@ export default function FacilityPage() {
                   <div key={r.label} className="rounded-xl border border-emerald-100 bg-white px-4 py-3">
                     <dt className="text-xs font-bold uppercase tracking-wider text-gray-500">{r.label}</dt>
                     <dd className="mt-1 font-mono text-sm font-semibold text-gray-900">{r.value}</dd>
-                    <a href={r.verify} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-xs font-semibold text-emerald-700 hover:underline">
+                    <dd><a href={r.verify} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-xs font-semibold text-emerald-700 hover:underline">
                       Verify on official portal →
-                    </a>
+                    </a></dd>
                   </div>
                 ))}
               </dl>

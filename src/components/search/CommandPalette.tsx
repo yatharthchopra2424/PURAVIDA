@@ -117,12 +117,12 @@ export function CommandPalette() {
             >
               {/* Input */}
               <div className="flex items-center border-b border-gray-100 px-5">
-                <Search className="h-5 w-5 flex-shrink-0 text-gray-400" />
+                <Search className="h-5 w-5 flex-shrink-0 text-gray-500" />
                 <Command.Input
                   value={query}
                   onValueChange={setQuery}
                   placeholder="Search by product name, ingredient, or application..."
-                  className="flex h-14 w-full border-0 bg-transparent px-3 text-sm outline-none placeholder:text-gray-400"
+                  className="flex h-14 w-full border-0 bg-transparent px-3 text-sm outline-none placeholder:text-gray-500"
                   autoFocus
                 />
                 {isLoading && (
@@ -154,7 +154,7 @@ export function CommandPalette() {
                     <p className="text-sm text-gray-600 font-medium mt-4">
                       Searching for &quot;{query}&quot;...
                     </p>
-                    <p className="text-xs text-gray-400 mt-2">
+                    <p className="text-xs text-gray-500 mt-2">
                       Finding all matching products
                     </p>
                   </Command.Empty>
@@ -169,7 +169,7 @@ export function CommandPalette() {
                     
                     {/* Quick suggestions */}
                     <div className="mb-6">
-                      <p className="text-xs font-semibold text-gray-400 mb-3 uppercase tracking-wider">
+                      <p className="text-xs font-semibold text-gray-500 mb-3 uppercase tracking-wider">
                         Quick Suggestions
                       </p>
                       <div className="flex flex-wrap justify-center gap-2">
@@ -190,7 +190,7 @@ export function CommandPalette() {
                     {/* Popular Products */}
                     {results.length === 0 && (
                       <div>
-                        <p className="text-xs font-semibold text-gray-400 mb-3 uppercase tracking-wider">
+                        <p className="text-xs font-semibold text-gray-500 mb-3 uppercase tracking-wider">
                           Popular Products
                         </p>
                         <Command.Group>
@@ -236,7 +236,7 @@ export function CommandPalette() {
                       Try searching by: product name • botanical name • active ingredient
                     </p>
                     <div className="mt-6 pt-4 border-t border-gray-100">
-                      <p className="text-xs font-semibold text-gray-400 mb-3 uppercase tracking-wider">
+                      <p className="text-xs font-semibold text-gray-500 mb-3 uppercase tracking-wider">
                         What you can search:
                       </p>
                       <div className="text-xs text-gray-600 space-y-1 mb-4">
@@ -244,7 +244,7 @@ export function CommandPalette() {
                         <p>• Curcuma longa (botanical name)</p>
                         <p>• Piperine (active ingredient)</p>
                       </div>
-                      <p className="text-xs font-semibold text-gray-400 mb-3 uppercase tracking-wider">
+                      <p className="text-xs font-semibold text-gray-500 mb-3 uppercase tracking-wider">
                         Try these instead:
                       </p>
                       <div className="flex flex-wrap justify-center gap-2">
@@ -312,7 +312,7 @@ export function CommandPalette() {
 
               {/* Footer */}
               <div className="flex items-center justify-between border-t border-gray-100 px-5 py-2.5">
-                <div className="flex items-center gap-3 text-[11px] text-gray-400">
+                <div className="flex items-center gap-3 text-[11px] text-gray-500">
                   <span className="flex items-center gap-1">
                     <kbd className="rounded bg-gray-100 px-1 py-0.5 text-[10px] font-medium">↑↓</kbd>
                     Navigate
@@ -327,7 +327,7 @@ export function CommandPalette() {
                   </span>
                 </div>
                 {results.length > 0 && (
-                  <span className="text-[11px] text-gray-400">
+                  <span className="text-[11px] text-gray-500">
                     {results.length} result{results.length !== 1 ? "s" : ""}
                   </span>
                 )}

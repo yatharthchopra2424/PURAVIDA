@@ -7,6 +7,7 @@ import { Category, Product } from "@/types";
 import { ProductGrid } from "@/components/products/ProductGrid";
 import { ProductFilters } from "@/components/products/ProductFilters";
 import { Input } from "@/components/ui/Input";
+import { hasRealImage } from "@/components/products/ProductThumb";
 
 /**
  * Reads `?highlight=` from the URL.
@@ -99,14 +100,17 @@ export function CategoryClient({
         break;
       case "popularity":
       default:
-        result = [...result].sort((a, b) => b.popularity - a.popularity);
+        // Products with a real photo first, so the first screen is pictures, not placeholders.
+        result = [...result].sort(
+          (a, b) => Number(hasRealImage(b)) - Number(hasRealImage(a)) || b.popularity - a.popularity
+        );
     }
 
     return result;
   }, [products, searchQuery, selectedApplications, selectedIngredients, sortBy]);
 
   return (
-    <div className="pb-12 pt-[9.5rem] lg:pb-20 lg:pt-[11.5rem]">
+    <div className="pb-12 pt-28 lg:pb-20 lg:pt-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="no-scrollbar mb-8 flex items-center gap-2 overflow-x-auto whitespace-nowrap text-sm text-gray-600">
@@ -136,13 +140,13 @@ export function CategoryClient({
             </p>
           </div>
           <div className="relative w-full sm:w-72">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" />
             <Input
               type="text"
               placeholder={`Search ${category.name}...`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-9 text-black placeholder:text-gray-400"
+              className="pl-9 text-black placeholder:text-gray-500"
             />
           </div>
         </div>

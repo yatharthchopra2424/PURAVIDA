@@ -42,7 +42,7 @@ export function MegaMenu({ isOpen, onClose, onMouseEnter, onMouseLeave }: MegaMe
               <Link
                 href="/products"
                 onClick={onClose}
-                className="text-[15px] font-semibold text-orange-500 transition-colors hover:text-orange-600"
+                className="text-[15px] font-semibold text-orange-700 transition-colors hover:text-orange-600"
               >
                 View all products →
               </Link>

@@ -80,6 +80,7 @@ export function ProductFilters({
           Sort By
         </h4>
         <select
+          aria-label="Sort products"
           value={sortBy}
           onChange={(e) => onSortChange(e.target.value)}
           className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-black focus:border-emerald focus:outline-none focus:ring-1 focus:ring-emerald"
@@ -100,7 +101,7 @@ export function ProductFilters({
             {selectedIngredients.length > 0 && (
               <button
                 onClick={() => onIngredientChange([])}
-                className="text-[11px] font-semibold text-orange-500 transition-colors hover:text-orange-600"
+                className="text-[11px] font-semibold text-orange-700 transition-colors hover:text-orange-600"
               >
                 Clear
               </button>
@@ -110,7 +111,7 @@ export function ProductFilters({
           {/* Search within the list */}
           <div className="relative mb-2">
             <Search
-              className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-400"
+              className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-500"
               aria-hidden="true"
             />
             <input
@@ -119,13 +120,13 @@ export function ProductFilters({
               onChange={(e) => setIngredientQuery(e.target.value)}
               placeholder="Search ingredients…"
               aria-label="Search active ingredients"
-              className="w-full rounded-lg border border-gray-200 bg-white py-2 pl-8 pr-8 text-xs text-black placeholder:text-gray-400 focus:border-emerald focus:outline-none focus:ring-1 focus:ring-emerald"
+              className="w-full rounded-lg border border-gray-200 bg-white py-2 pl-8 pr-8 text-xs text-black placeholder:text-gray-500 focus:border-emerald focus:outline-none focus:ring-1 focus:ring-emerald"
             />
             {ingredientQuery && (
               <button
                 onClick={() => setIngredientQuery("")}
                 aria-label="Clear ingredient search"
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-600"
               >
                 <X className="h-3 w-3" />
               </button>
@@ -145,7 +146,7 @@ export function ProductFilters({
             className="filter-scroll max-h-64 space-y-1 overflow-y-auto overscroll-contain rounded-lg border border-gray-100 bg-gray-50/50 p-1.5"
           >
             {visibleIngredients.length === 0 ? (
-              <p className="px-2 py-3 text-center text-xs text-gray-400">
+              <p className="px-2 py-3 text-center text-xs text-gray-500">
                 No ingredients match “{ingredientQuery}”
               </p>
             ) : (
@@ -155,7 +156,7 @@ export function ProductFilters({
                   <label
                     key={ingredient}
                     className={cn(
-                      "flex cursor-pointer items-start gap-2.5 rounded-lg px-2 py-2 text-sm transition-colors",
+                      "flex min-h-11 cursor-pointer items-start gap-2.5 rounded-lg px-2 py-2.5 text-sm transition-colors sm:min-h-0 sm:py-2",
                       isSelected
                         ? "bg-emerald-50 text-emerald-900"
                         : "hover:bg-white"
@@ -193,7 +194,7 @@ export function ProductFilters({
             )}
           </div>
 
-          <p className="mt-2 text-[11px] text-gray-400">
+          <p className="mt-2 text-[11px] text-gray-500">
             {visibleIngredients.length} of {activeIngredients.length} shown
           </p>
         </div>
@@ -209,7 +210,7 @@ export function ProductFilters({
             {selectedApplications.length > 0 && (
               <button
                 onClick={() => onApplicationChange([])}
-                className="text-[11px] font-semibold text-orange-500 transition-colors hover:text-orange-600"
+                className="text-[11px] font-semibold text-orange-700 transition-colors hover:text-orange-600"
               >
                 Clear
               </button>

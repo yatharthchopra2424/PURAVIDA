@@ -80,7 +80,7 @@ export function ProductCarousel({ categories, products }: { categories: Category
   if (categories.length === 0) return null;
 
   return (
-    <section className="py-20 lg:py-28" aria-label="Featured products">
+    <section className="py-12 lg:py-16" aria-label="Featured products">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
           subtitle="Our Product Range"

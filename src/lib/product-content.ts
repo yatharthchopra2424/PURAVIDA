@@ -1,5 +1,6 @@
 import type { Product } from "@/types";
 import { COMPANY } from "@/lib/constants";
+import { applicationSentence } from "@/lib/application-wording";
 
 /**
  * Data-driven content for every product page.
@@ -52,7 +53,7 @@ export function buildSpecRows(p: Product): SpecRow[] {
   }
   const method = methodOf(p.activeIngredient);
   if (method) rows.push({ label: "Test method", value: method });
-  if (p.applications.length) rows.push({ label: "Applications", value: p.applications.join(", ") });
+  if (p.applications.length) rows.push({ label: "Typical uses", value: p.applications.join(", ") });
   if (p.isHalal) rows.push({ label: "Halal", value: "On our Halal India certified product list" });
   rows.push({ label: "Packing, MOQ, lead time", value: "Confirmed in your quote" });
   rows.push({ label: "Documents", value: "Certificate of analysis on request" });
@@ -69,7 +70,7 @@ export function buildFaq(p: Product): FaqItem[] {
     q: `What is ${p.name}?`,
     a: `${p.name} is a ${noun}${p.botanicalName ? ` obtained from ${p.botanicalName}` : ""}.${
       active ? ` Our specification lists ${active}.` : ""
-    }${p.applications.length ? ` It is used in ${p.applications.slice(0, 4).join(", ").toLowerCase()}.` : ""}`,
+    }${p.applications.length ? ` ${applicationSentence(p.applications)}` : ""}`,
   });
 
   if (active) {
@@ -83,13 +84,13 @@ export function buildFaq(p: Product): FaqItem[] {
   if (p.applications.length) {
     items.push({
       q: `What is ${p.name} used for?`,
-      a: `Typical application areas are ${p.applications.join(", ").toLowerCase()}. Which of these suits your product depends on your formulation and the regulations in your market, so please confirm claims with your regulatory adviser.`,
+      a: `${applicationSentence(p.applications)} These describe how formulators commonly use the ingredient. They are not claims about any finished product: what you may say on a label depends on your formulation and the regulations in your market, so please confirm claims with your regulatory adviser.`,
     });
   }
 
   items.push({
     q: `Do you supply ${p.name} in bulk and for export?`,
-    a: `Yes. ${COMPANY.legalName} supplies ${p.name} in bulk from New Delhi to manufacturers, brands and traders in India, and exports it to buyers overseas. Send the quantity and destination through the quote form and we reply with price, MOQ, packing and specifications within one business day.`,
+    a: `Yes. ${COMPANY.legalName} manufactures and supplies ${p.name} in bulk from New Delhi to manufacturers, brands and traders in India, and exports it to buyers overseas. Send the quantity and destination through the quote form and we reply with price, MOQ, packing and specifications within one business day.`,
   });
 
   items.push({
@@ -125,8 +126,8 @@ export function fitMetaDescription(text: string, pad = "Bulk supply and export f
 
 /** Title with an export angle, used as an absolute title (no brand suffix) so it fits in search results. */
 export function buildTitle(p: Product): string {
-  const t = `${p.name}: Bulk Supplier & Exporter, India`;
+  const t = `${p.name}: Manufacturer & Exporter, India`;
   if (t.length <= 58) return t;
-  const short = `${p.name}: Bulk Supplier, India`;
+  const short = `${p.name}: Manufacturer, India`;
   return short.length <= 58 ? short : p.name;
 }

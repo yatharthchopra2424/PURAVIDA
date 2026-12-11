@@ -1,0 +1,33 @@
+{
+  // Cloudflare Worker for www.puravidanaturalindia.com (moved from Vercel, Dec 2026).
+  // Build: npx opennextjs-cloudflare build   Deploy: npx opennextjs-cloudflare deploy
+  // Secrets are set with `wrangler secret put`, never written here.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "puravida-web",
+  "account_id": "d5470bbbaeb9c16b7e86a59732239b08",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  // next/image optimisation through Cloudflare Images (free tier: 5,000 unique transformations a month).
+  "images": {
+    "binding": "IMAGES"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "puravida-web"
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://www.puravidanaturalindia.com",
+    "DEPLOY_GITHUB_REPO": "yatharthchopra2424/PURAVIDA"
+  }
+}

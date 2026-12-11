@@ -66,7 +66,7 @@ export function WelcomeSection() {
     <section
       id="welcome"
       aria-labelledby="welcome-heading"
-      className="relative overflow-hidden bg-gradient-to-b from-white via-emerald-50/40 to-white py-20 lg:py-28"
+      className="relative overflow-hidden bg-gradient-to-b from-white via-emerald-50/40 to-white py-12 lg:py-16"
     >
       {/* Ambient botanical wash */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -81,7 +81,7 @@ export function WelcomeSection() {
             {/* Eyebrow */}
             <div className="mb-5 flex items-center gap-3">
               <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#D4AF37]" />
-              <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-orange-500">
+              <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-orange-700">
                 Welcome to Pura Vida
               </span>
             </div>

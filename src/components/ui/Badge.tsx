@@ -15,7 +15,7 @@ const badgeVariants = cva(
         fda: "bg-red-50 text-red-700 border border-red-200",
         export: "bg-amber-50 text-amber-700 border border-amber-200",
         category:
-          "bg-emerald/10 text-emerald border border-emerald/20 text-[11px] uppercase tracking-wider font-semibold",
+          "bg-emerald/10 text-emerald-700 border border-emerald/20 text-[11px] uppercase tracking-wider font-semibold",
       },
     },
     defaultVariants: {

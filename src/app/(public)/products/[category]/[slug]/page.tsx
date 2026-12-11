@@ -1,3 +1,4 @@
+import { OG_SIZE, productOgPath } from "@/lib/og-cards";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import {
@@ -79,7 +80,7 @@ export async function generateMetadata({
       product.botanicalName,
       product.activeIngredient,
       product.category,
-      "bulk supplier",
+      "bulk manufacturer",
       "manufacturer",
     ].filter((value): value is string => Boolean(value)),
     alternates: {
@@ -90,6 +91,13 @@ export async function generateMetadata({
       title: `${product.name} | PuraVida Natural`,
       description,
       url: `/products/${product.categorySlug}/${product.slug}`,
+      images: [{ url: productOgPath(product.slug), width: OG_SIZE.width, height: OG_SIZE.height, alt: product.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${product.name} | PuraVida Natural`,
+      description,
+      images: [productOgPath(product.slug)],
     },
   };
 }

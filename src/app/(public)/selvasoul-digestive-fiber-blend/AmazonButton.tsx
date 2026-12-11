@@ -13,7 +13,7 @@ export function AmazonButton({ href, variant = "dark" }: { href: string; variant
       onClick={() => track("amazon_click", { product: "selvasoul-digestive-fiber-blend" })}
       className={`btn-shine group inline-flex h-[3.25rem] items-center justify-center gap-2 rounded-xl px-7 text-base font-bold shadow-lg transition-all hover:-translate-y-0.5 active:scale-[0.98] ${
         variant === "dark"
-          ? "bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40"
+          ? "bg-gradient-to-r from-orange-700 to-orange-800 text-white shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40"
           : "bg-white text-emerald-800 shadow-black/10 hover:shadow-xl"
       }`}
     >

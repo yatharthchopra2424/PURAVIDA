@@ -20,7 +20,7 @@ export function MobileNav() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm lg:hidden"
+            className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm xl:hidden"
             onClick={closeMobileNav}
           />
           <motion.div
@@ -28,7 +28,7 @@ export function MobileNav() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed right-0 top-0 z-50 h-full w-[320px] bg-white shadow-2xl lg:hidden"
+            className="fixed right-0 top-0 z-50 h-full w-[320px] bg-white shadow-2xl xl:hidden"
           >
             <div className="flex h-full flex-col">
               {/* Close button */}
@@ -67,7 +67,7 @@ export function MobileNav() {
                               </li>
                             ))}
                             {categories.length === 0 && (
-                              <li className="px-3 py-2 text-sm text-gray-400">
+                              <li className="px-3 py-2 text-sm text-gray-500">
                                 {loading
                                   ? "Loading categories..."
                                   : error
@@ -98,7 +98,7 @@ export function MobileNav() {
                   onClick={closeMobileNav}
                   className="flex w-full items-center justify-center rounded-lg bg-orange-500 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
                 >
-                  Send Inquiry
+                  Request a quote
                 </Link>
               </div>
             </div>

@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 
 export default function GuidesIndex() {
   return (
-    <div className="pb-20 pt-[10rem] lg:pt-[12rem]">
+    <div className="pb-20 pt-28 lg:pt-32">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
-        <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.2em] text-orange-500">
+        <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-orange-700">
           <BookOpen className="h-4 w-4" aria-hidden="true" /> Buyer guides
         </span>
         <h1 className="mt-3 font-heading text-4xl font-black tracking-tight text-emerald-700 sm:text-5xl">

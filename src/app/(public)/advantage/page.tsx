@@ -8,7 +8,7 @@ import { ImageBand } from "@/components/shared/ImageBand";
 export const metadata: Metadata = {
   title: "Pura Vida Advantage",
   description:
-    "14+ years in the herbal industry: standardized botanical powders and extracts, sourced across India and supplied to manufacturers and brands at home and abroad.",
+    "14+ years in the herbal industry: standardized botanical powders and extracts, manufactured in India and supplied to manufacturers and brands at home and abroad.",
   alternates: { canonical: "/advantage" },
   openGraph: {
     type: "website",
@@ -62,7 +62,7 @@ export default function AdvantagePage() {
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mx-auto max-w-4xl text-center">
-            <span className="mb-4 inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-orange-500">
+            <span className="mb-4 inline-block text-xs font-extrabold uppercase tracking-[0.14em] text-orange-700">
               Advantage
             </span>
             <h2 className="font-heading text-3xl font-black tracking-tight text-emerald-600 sm:text-4xl">

@@ -1,5 +1,6 @@
 import { COMPANY } from "@/lib/constants";
 import { absoluteUrl } from "@/lib/site";
+import { productOgPath, SITE_OG_PATH } from "@/lib/og-cards";
 import type { Category, Product } from "@/types";
 
 /**
@@ -27,6 +28,11 @@ export function organizationSchema() {
     // the same business in government registers (all verified against the
     // certificates in private-docs/legal/).
     legalName: COMPANY.legalName,
+    // Searchers write the brand several ways (puravida, pura vida natural,
+    // puravida natural india); Search Console shows all of them. Declaring
+    // them helps Google tie those searches to this company rather than to the
+    // many unrelated "Pura Vida" businesses.
+    alternateName: ["PuraVida Natural India", "Pura Vida Natural", "Pura Vida Natural LLP", "PuraVida"],
     taxID: COMPANY.gst,
     identifier: [
       { "@type": "PropertyValue", propertyID: "GSTIN", value: COMPANY.gst },
@@ -39,9 +45,9 @@ export function organizationSchema() {
       "@type": "ImageObject",
       url: absoluteUrl("/images/logo-new.png"),
     },
-    image: absoluteUrl("/opengraph-image"),
+    image: absoluteUrl(SITE_OG_PATH),
     description:
-      "Supplier and exporter of standardised herbal extracts, essential oils, oleoresins and nutraceutical ingredients from New Delhi, India. FSSAI licensed; Halal India certified product range.",
+      "Manufacturer, supplier and exporter of standardised herbal extracts, essential oils, oleoresins and nutraceutical ingredients from New Delhi, India. FSSAI licensed; Halal India certified product range.",
     slogan: COMPANY.tagline,
     // The LLP's registration date (Udyam certificate), not team experience.
     foundingDate: COMPANY.llpRegistered,
@@ -113,7 +119,7 @@ export function productSchema(product: Product) {
     ...(product.botanicalName && { alternateName: product.botanicalName }),
     // Google requires an image on every Product. Products without a photo fall back to the
     // site's share image rather than omitting the field.
-    image: product.image?.startsWith("http") ? product.image : absoluteUrl("/opengraph-image"),
+    image: product.image?.startsWith("http") ? product.image : absoluteUrl(productOgPath(product.slug)),
     brand: { "@type": "Brand", name: COMPANY.name },
     manufacturer: { "@id": ORGANIZATION_ID },
     additionalProperty: [

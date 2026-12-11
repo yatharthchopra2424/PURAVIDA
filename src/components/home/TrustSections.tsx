@@ -137,14 +137,14 @@ export function ExportSection() {
             From New Delhi to buyers across India and abroad
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-emerald-50/90">
-            For {COMPANY.experienceYears}+ years we&apos;ve supplied herbal extracts, essential oils, oleoresins and nutraceutical
+            For {COMPANY.experienceYears}+ years we have manufactured and supplied herbal extracts, essential oils, oleoresins and nutraceutical
             ingredients to manufacturers, brands and traders in India, and exported them to buyers overseas. One team handles
             both, with the same specifications and documentation.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/contact#quote"
-              className="btn-shine group inline-flex h-[3.25rem] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-7 font-bold shadow-lg shadow-black/20 transition-all hover:-translate-y-0.5"
+              className="btn-shine group inline-flex h-[3.25rem] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-orange-700 to-orange-800 px-7 font-bold shadow-lg shadow-black/20 transition-all hover:-translate-y-0.5"
             >
               Request an export quote
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
@@ -204,10 +204,10 @@ const PROMISES = [
 
 export function TransparencySection() {
   return (
-    <section className="bg-white py-20 lg:py-28">
+    <section className="bg-white py-12 lg:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <motion.div variants={fadeUp} custom={0} initial="hidden" whileInView="show" viewport={{ once: true }} className="max-w-3xl">
-          <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-orange-500">Transparent by default</span>
+          <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-orange-700">Transparent by default</span>
           <h2 className="mt-3 font-heading text-3xl font-black tracking-tight text-emerald-700 sm:text-5xl">
             Nothing to take on trust. Verify us.
           </h2>
@@ -276,7 +276,7 @@ export function TransparencySection() {
 // ── 4 · Quote band ───────────────────────────────────────────────
 export function QuoteBand({ productCount }: { productCount: number }) {
   return (
-    <section className="bg-white pb-20 lg:pb-28">
+    <section className="bg-white pb-12 lg:pb-16">
       <motion.div
         variants={fadeUp}
         custom={0}

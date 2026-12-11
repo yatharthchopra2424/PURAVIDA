@@ -21,7 +21,7 @@ const profileIcons: Record<string, React.ReactNode> = {
 
 export function CompanyInfo() {
   return (
-    <section className="py-20 lg:py-28">
+    <section className="py-12 lg:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-2">
           {/* Left: Prose */}
@@ -66,7 +66,7 @@ export function CompanyInfo() {
                 >
                   <div className="mb-2 flex items-center gap-2 text-emerald">
                     {profileIcons[item.label] || <FileText className="h-4 w-4" />}
-                    <span className="text-[11px] font-medium uppercase tracking-wider text-gray-400">
+                    <span className="text-[11px] font-medium uppercase tracking-wider text-gray-500">
                       {item.label}
                     </span>
                   </div>

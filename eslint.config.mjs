@@ -13,6 +13,9 @@ const config = [
   {
     ignores: [
       ".next/**",
+      ".open-next/**",
+      ".wrangler/**",
+      "worker.ts",
       "node_modules/**",
       "out/**",
       "build/**",

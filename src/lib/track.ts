@@ -7,6 +7,8 @@
  * consent banner is needed.
  */
 
+import { readConsent } from "@/lib/consent";
+
 export type TrackEvent =
   | "pageview"
   | "add_to_quote"
@@ -14,7 +16,12 @@ export type TrackEvent =
   | "form_start"
   | "form_submit"
   | "amazon_click"
-  | "whatsapp_click";
+  | "whatsapp_click"
+  | "chat_open"
+  | "chat_message"
+  | "popup_view"
+  | "popup_submit"
+  | "guide_cta_click";
 
 function sessionId(): string {
   try {
@@ -49,6 +56,8 @@ export function attribution(): { referrer: string | null; utm: { source: string 
 
 export function track(event: TrackEvent, meta?: Record<string, unknown>): void {
   if (typeof window === "undefined") return;
+  // Honour the visitor's choice from the consent banner.
+  if (readConsent() === "essential") return;
   // Admin pages and local dev never pollute the numbers.
   if (window.location.pathname.startsWith("/x-admin")) return;
   if (/^(localhost|127\.)/.test(window.location.hostname)) return;

@@ -57,3 +57,20 @@ next-env.d.ts
 
 # Product image agent output (downloaded photos + review sheet)
 /scratch-product-images/
+
+# bulky audit screenshots (regenerate with the scripts in docs/ui-review/README)
+/docs/ui-review/before/
+/docs/ui-review/after/
+/docs/ui-review/slices/
+
+# Personal and business papers (ID cards, PAN, payslips, invoices). Never commit.
+/docs/PDFs/
+
+# Cloudflare build output and local state
+/.open-next/
+/.wrangler/
+.dev.vars*
+cloudflare-env.d.ts
+
+# Share cards generated at build time (scripts/og/generate-og.tsx)
+/public/og/

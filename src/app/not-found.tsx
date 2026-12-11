@@ -16,7 +16,7 @@ const ROUTES = [
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[60vh] items-center justify-center px-4 pb-20 pt-[11rem] lg:pt-[13rem]">
+    <div className="flex min-h-[60vh] items-center justify-center px-4 pb-20 pt-28 lg:pt-32">
       <div className="mx-auto max-w-xl text-center">
         <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50">
           <SearchX className="h-6 w-6 text-emerald" />
@@ -47,7 +47,7 @@ export default function NotFound() {
 
         <Link
           href="/contact#quote"
-          className="btn-shine group mt-8 inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-6 font-bold text-white shadow-lg shadow-orange-500/25 transition-all hover:-translate-y-0.5"
+          className="btn-shine group mt-8 inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-orange-700 to-orange-800 px-6 font-bold text-white shadow-lg shadow-orange-500/25 transition-all hover:-translate-y-0.5"
         >
           Ask our team for a quote
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />

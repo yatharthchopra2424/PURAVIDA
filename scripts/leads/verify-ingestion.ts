@@ -12,12 +12,15 @@
 
 import { loadEnv, serviceClient } from "./_env";
 import { verifyLatestIngestionRun } from "./verify-ingestion-core";
+import { extractSpreadsheets } from "./extract-spreadsheets";
+import { extractDocuments } from "./extract-documents";
+import { extractGenericPdfs } from "./extract-pdfs-generic";
 
 async function main() {
   loadEnv();
   const supabase = serviceClient();
 
-  const result = await verifyLatestIngestionRun(supabase);
+  const result = await verifyLatestIngestionRun(supabase, { extractSpreadsheets, extractDocuments, extractGenericPdfs });
 
   if (!result.hasRun) {
     console.log("\n  No ingestion runs logged yet. Run `npm run leads:extract-raw` first.\n");

@@ -12,7 +12,7 @@ export const revalidate = 3600;
 const PATH = "/encapsulated-oleoresins";
 
 export const metadata: Metadata = {
-  title: { absolute: "Encapsulated Oleoresins: Supplier in India" },
+  title: { absolute: "Encapsulated Oleoresins: Manufacturer in India" },
   description:
     "Free-flowing encapsulated oleoresins from New Delhi: hing, black pepper, capsicum, ginger, turmeric and more, for masala, seasoning and tea blends. Bulk and export.",
   alternates: { canonical: PATH },
@@ -57,7 +57,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "Do you export encapsulated oleoresins?",
-    `Yes. ${COMPANY.legalName} supplies buyers in India and exports overseas from New Delhi. Please tell us the destination country so we can advise on the documents required.`,
+    `Yes. ${COMPANY.legalName} manufactures and supplies buyers in India and exports overseas from New Delhi. Please tell us the destination country so we can advise on the documents required.`,
   ],
   [
     "Can I get a certificate of analysis?",
@@ -108,7 +108,7 @@ export default async function EncapsulatedOleoresinsPage() {
     <>
       <JsonLd data={schema} />
 
-      <section className="relative overflow-hidden bg-gradient-to-b from-emerald-50/70 via-white to-white pb-14 pt-[10rem] lg:pb-20 lg:pt-[12.5rem]">
+      <section className="relative overflow-hidden bg-gradient-to-b from-emerald-50/70 via-white to-white pb-14 pt-28 lg:pb-20 lg:pt-32">
         <div aria-hidden="true" className="pointer-events-none absolute -right-32 top-24 h-[26rem] w-[26rem] rounded-full bg-amber-100/60 blur-3xl" />
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6">
           <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-sm text-gray-500">
@@ -118,7 +118,7 @@ export default async function EncapsulatedOleoresinsPage() {
             <span aria-hidden="true">/</span>
             <span className="text-gray-900">Encapsulated</span>
           </nav>
-          <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-orange-500">Oleoresins in powder form</span>
+          <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-orange-700">Oleoresins in powder form</span>
           <h1 className="mt-3 font-heading text-4xl font-black leading-[1.05] tracking-tight text-emerald-700 sm:text-6xl">
             Encapsulated oleoresins: manufacturer &amp; supplier, India
           </h1>
@@ -129,7 +129,7 @@ export default async function EncapsulatedOleoresinsPage() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/contact#quote"
-              className="btn-shine group inline-flex h-[3.25rem] items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-7 font-bold text-white shadow-lg shadow-orange-500/30 transition-all hover:-translate-y-0.5"
+              className="btn-shine group inline-flex h-[3.25rem] items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-orange-700 to-orange-800 px-7 font-bold text-white shadow-lg shadow-orange-500/30 transition-all hover:-translate-y-0.5"
             >
               Request a quote
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
@@ -201,6 +201,9 @@ export default async function EncapsulatedOleoresinsPage() {
             <Link href="/contact#quote" className="mt-6 inline-flex items-center gap-2 font-semibold text-emerald-700 hover:underline">
               Open the quote form <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
+            <p className="mt-4 text-sm text-gray-600">
+              Looking for the liquid form? See our <Link href="/oleoresin-manufacturer-india" className="font-semibold text-emerald-700 underline underline-offset-2">oleoresin manufacturer page</Link>.
+            </p>
           </div>
           <div>
             <h2 className="mb-5 font-heading text-3xl font-black tracking-tight text-emerald-700">Questions</h2>

@@ -80,12 +80,12 @@ export function Header() {
     <header className={cn(
       "transition-all duration-500 relative",
       useGreenStyle
-        ? "bg-gradient-to-r from-[#2b6f2b] via-[#5a8f0c] to-[#4c7e0c] border-b border-white/10 shadow-lg"
+        ? "bg-gradient-to-r from-[#2b6f2b] via-[#4a7a0a] to-[#3f6a08] border-b border-white/10 shadow-lg"
         : useLightStyle
         ? "bg-white border-b border-gray-200 shadow-sm"
         : "bg-[rgba(6,44,29,0.72)] border-b border-white/10"
     )}>
-      <div className="w-full flex items-center justify-between gap-2 px-4 sm:gap-4 sm:px-10 lg:px-14 py-[15px] lg:py-1">
+      <div className="w-full flex items-center justify-between gap-2 px-4 sm:gap-4 sm:px-10 xl:px-14 py-[15px] xl:py-1">
         {/* Logo.
             Which asset to show follows the NAV STYLE, not the
             home-scrolled state. Keying it to `useScrolledHomeWhiteLogo`
@@ -123,7 +123,7 @@ export function Header() {
         {/* Nav + Actions grouped on the far right */}
         <div className="flex items-center gap-4">
         {/* Desktop Navigation */}
-        <nav className="relative hidden items-center gap-1 lg:flex flex-shrink-0" style={{ transform: "translateZ(0)", isolation: "isolate", WebkitFontSmoothing: "subpixel-antialiased" }}>
+        <nav className="relative hidden items-center gap-1 xl:flex flex-shrink-0" style={{ transform: "translateZ(0)", isolation: "isolate", WebkitFontSmoothing: "subpixel-antialiased" }}>
           {navigation.map((item) => (
             <div
               key={item.label}
@@ -205,7 +205,7 @@ export function Header() {
             <span className="hidden xl:inline">Search...</span>
             <kbd className={cn(
               "hidden rounded px-1 py-0.5 text-[10px] font-medium xl:inline",
-              useLightStyle ? "bg-gray-100 text-gray-500" : "bg-white/20 text-white/80"
+              useLightStyle ? "bg-gray-100 text-gray-600" : "bg-white/20 text-white/80"
             )}>
               ⌘K
             </kbd>
@@ -235,12 +235,12 @@ export function Header() {
           )}
 
           {/* Send Inquiry CTA */}
-          <div className="hidden lg:flex">
+          <div className="hidden xl:flex">
             <Link 
               href="/contact" 
-              className="inline-flex h-11 items-center justify-center rounded-lg bg-gradient-to-r from-orange-500 to-amber-600 px-4 text-base font-medium not-italic normal-case leading-[21px] tracking-normal text-white whitespace-nowrap transition-all hover:from-orange-600 hover:to-amber-700 shadow-md hover:shadow-lg"
+              className="inline-flex h-11 items-center justify-center rounded-lg bg-gradient-to-r from-orange-700 to-orange-800 px-4 text-base font-medium not-italic normal-case leading-[21px] tracking-normal text-white whitespace-nowrap transition-all hover:from-orange-800 hover:to-orange-900 shadow-md hover:shadow-lg"
             >
-              Send Inquiry
+              Request a quote
             </Link>
           </div>
 
@@ -249,7 +249,7 @@ export function Header() {
             onClick={toggleMobileNav}
             aria-label="Open menu"
             className={cn(
-              "flex h-11 w-11 items-center justify-center rounded-lg transition-colors lg:hidden",
+              "flex h-11 w-11 items-center justify-center rounded-lg transition-colors xl:hidden",
               useLightStyle
                 ? "text-gray-700 hover:bg-gray-100"
                 : "text-white hover:bg-white/20"

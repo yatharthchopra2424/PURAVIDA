@@ -6,6 +6,9 @@ import { CommandPalette } from "@/components/search/CommandPalette";
 import { QuoteDrawer } from "@/components/quote/QuoteDrawer";
 import { PageviewTracker } from "@/components/quote/PageviewTracker";
 import { Toaster } from "@/components/ui/Toaster";
+import { ChatWidget } from "@/components/engage/ChatWidget";
+import { CookieConsent } from "@/components/engage/CookieConsent";
+import { LeadPopup } from "@/components/engage/LeadPopup";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { JsonLd } from "@/components/shared/JsonLd";
 import {
@@ -64,6 +67,9 @@ export default function PublicLayout({
       <QuoteDrawer />
       <PageviewTracker />
       <Toaster />
+      <ChatWidget />
+      <LeadPopup />
+      <CookieConsent />
     </SmoothScrollProvider>
   );
 }

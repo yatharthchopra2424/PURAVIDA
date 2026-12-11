@@ -1,5 +1,5 @@
 /**
- * Triggers a Vercel Deploy Hook so catalog changes go live.
+ * Requests a rebuild of the site so catalog changes go live.
  *
  * WHY THIS EXISTS
  * The product and category routes use `dynamicParams = false`, which is
@@ -12,10 +12,14 @@
  * and a rebuild is requested automatically. New pages are live in about
  * a minute without anyone opening the Vercel dashboard.
  *
- * SETUP
- *   Vercel → Project → Settings → Git → Deploy Hooks → Create Hook
- *   Name it e.g. "catalog-change", target your production branch, then
- *   set the generated URL as VERCEL_DEPLOY_HOOK_URL.
+ * SETUP (Cloudflare, since December 2026)
+ *   The site is built and deployed by .github/workflows/deploy.yml, which
+ *   also listens for a "catalog-change" repository_dispatch event. Set:
+ *     DEPLOY_GITHUB_REPO   owner/repo, yatharthchopra2424/PURAVIDA
+ *     DEPLOY_GITHUB_TOKEN  fine-grained GitHub token for that repo only,
+ *                          permission "Contents: Read and write"
+ *   A plain webhook URL in DEPLOY_HOOK_URL (or the old
+ *   VERCEL_DEPLOY_HOOK_URL) is still honoured if the repo vars are absent.
  *
  * If the variable is unset the app behaves exactly as before, minus the
  * automatic rebuild — nothing breaks, so local development and preview
@@ -33,9 +37,11 @@ export type DeployHookResult =
 export async function triggerDeploy(
   reason: string
 ): Promise<DeployHookResult> {
-  const url = process.env.VERCEL_DEPLOY_HOOK_URL;
+  const repo = process.env.DEPLOY_GITHUB_REPO?.trim();
+  const token = process.env.DEPLOY_GITHUB_TOKEN?.trim();
+  const url = process.env.DEPLOY_HOOK_URL?.trim() || process.env.VERCEL_DEPLOY_HOOK_URL?.trim();
 
-  if (!url) {
+  if (!(repo && token) && !url) {
     return { triggered: false, reason: "not_configured" };
   }
 
@@ -49,7 +55,19 @@ export async function triggerDeploy(
   }
 
   try {
-    const response = await fetch(url, { method: "POST" });
+    const response =
+      repo && token
+        ? await fetch(`https://api.github.com/repos/${repo}/dispatches`, {
+            method: "POST",
+            headers: {
+              Accept: "application/vnd.github+json",
+              Authorization: `Bearer ${token}`,
+              "User-Agent": "puravida-site",
+              "X-GitHub-Api-Version": "2022-11-28",
+            },
+            body: JSON.stringify({ event_type: "catalog-change", client_payload: { reason } }),
+          })
+        : await fetch(url!, { method: "POST" });
 
     if (!response.ok) {
       console.error(
